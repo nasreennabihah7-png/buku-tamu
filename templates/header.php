@@ -1,3 +1,14 @@
+<?php
+//memulai session
+session_start();
+
+//cek apabila ada user yang sudah login makan akan redirect ke halaman dashboard
+if (!isset($_SESSION['login'])) {
+    header('Location: login.php');
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +20,9 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Blank</title>
+    <title>Buku Tamu</title>
+
+    <link href="assets/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 
     <!-- Custom fonts for this template-->
     <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -39,7 +52,7 @@
             </a>
 
             <!-- Divider -->
-            <hr class="sidebar-divider my-0">
+            <hr class="sidebar-divider d-none d-md-block">
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
@@ -48,23 +61,50 @@
                     <span>Dashboard</span></a>
             </li>
 
-            <li class="nav-item">
-                <a class="nav-link" href="buku-tamu.php">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Buku Tamu</span></a>
-            </li>
+            <?php if ($_SESSION['role'] == 'admin') : ?>
 
-            <li class="nav-item">
-                <a class="nav-link" href="laporan.php">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Laporan</span></a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="buku-tamu.php">
+                        <i class="fas fa-fw fa-book"></i>
+                        <span>Buku Tamu</span>
+                    </a>
+                </li>
 
-            <li class="nav-item">
-                <a class="nav-link" href="user.php">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>User</span></a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.php">
+                        <i class="fas fa-fw fa-file"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+
+            <?php elseif ($_SESSION['role'] == 'operator') : ?>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="users.php">
+                        <i class="fas fa-fw fa-user"></i>
+                        <span>User</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.php">
+                        <i class="fas fa-fw fa-file"></i>
+                        <span>Laporan</span>
+                    </a>
+                </li>
+
+            <?php endif; ?>
+
+            <?php
+            // cek apabila ada user login maka tampilkan logout
+            if (isset($_SESSION['login'])) :
+            ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="logout.php">
+                        <i class="fas fa-fw fa-power-off"></i>
+                        <span>Logout</span></a>
+                </li>
+            <?php endif; ?>
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
@@ -136,9 +176,9 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">nasreen</span>
                                 <img class="img-profile rounded-circle"
-                                    src="img/undraw_profile.svg">
+                                    src="assets/img/undraw_profile_1.svg">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -167,7 +207,3 @@
 
                 </nav>
                 <!-- End of Topbar -->
-
-</body>
-
-</html>

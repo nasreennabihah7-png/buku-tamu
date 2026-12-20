@@ -11,6 +11,9 @@ include_once 'templates/header.php';
 </div>
 <!-- /.container-fluid -->
 
+</div>
+<!-- End of Main Content -->
+
 <?php
 include_once 'templates/footer.php';
 ?>
